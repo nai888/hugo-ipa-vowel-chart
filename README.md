@@ -37,7 +37,7 @@ When the hugo site is generated, the above shortcode will display a comprehensiv
 An optional second argument specifies the maximum width of the diagram (since otherwise SVGs expand to fill their container).
 
 ```go
-{{< vowel-chart "a e i o u" "16rem" >}}
+{{< vowel-chart "a e i o u y" "16rem" >}}
 ```
 
 ![Smaller diagram](./static/small-diagram.png)
