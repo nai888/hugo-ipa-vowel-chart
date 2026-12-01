@@ -1,0 +1,45 @@
+<svg class="vowel-chart" viewBox="0 0 600 380" role="img"
+  aria-label="IPA vowel chart showing a e i o u y"
+  style="display:block; width:100%; max-width:16rem; height:auto; margin:0 auto; color:inherit;">
+  <g stroke="currentColor" stroke-width="1" opacity="0.45" fill="none">
+    <path d="M120 50 H540 V350 H330 Z"></path>
+    <path d="M190 150 H540 M260 250 H540 M330 50 L435 350"></path>
+  </g>
+  <g fill="currentColor" font-size="18">
+    <g text-anchor="middle">
+      <text x="120" y="22">Front</text>
+      <text x="330" y="22">Central</text>
+      <text x="540" y="22">Back</text>
+    </g>
+    <text x="0" y="55">Close</text>
+    <text x="0" y="155">Close-mid</text>
+    <text x="0" y="255">Open-mid</text>
+    <text x="0" y="355">Open</text>
+  </g>
+  <g font-size="28">
+    <circle cx="330" cy="350" r="3.5" fill="currentColor"></circle>
+    <text x="321" y="357" text-anchor="end" fill="currentColor"
+      style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">
+      a</text>
+    <circle cx="189.993" cy="149.99" r="3.5" fill="currentColor"></circle>
+    <text x="180.993" y="156.99" text-anchor="end" fill="currentColor"
+      style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">
+      e</text>
+    <circle cx="120" cy="50" r="3.5" fill="currentColor"></circle>
+    <text x="111" y="57" text-anchor="end" fill="currentColor"
+      style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">
+      i</text>
+    <circle cx="540" cy="149.99" r="3.5" fill="currentColor"></circle>
+    <text x="549" y="156.99" text-anchor="start" fill="currentColor"
+      style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">
+      o</text>
+    <circle cx="540" cy="50" r="3.5" fill="currentColor"></circle>
+    <text x="549" y="57" text-anchor="start" fill="currentColor"
+      style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">
+      u</text>
+    <circle cx="120" cy="50" r="3.5" fill="currentColor"></circle>
+    <text x="129" y="57" text-anchor="start" fill="currentColor"
+      style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">
+      y</text>
+  </g>
+</svg>
