@@ -32,7 +32,7 @@ To add the vowel chart to your page, use the `vowel-chart` shortcode, specifying
 
 When the hugo site is generated, the above shortcode will display a comprehensive diagram of vowels.
 
-![All Vowels](./static/full-diagram.svg)
+![All vowels](./static/full-diagram.png)
 
 An optional second argument specifies the maximum width of the diagram (since otherwise SVGs expand to fill their container).
 
@@ -40,7 +40,7 @@ An optional second argument specifies the maximum width of the diagram (since ot
 {{< vowel-chart "a e i o u" "16rem" >}}
 ```
 
-![Smaller Diagram](./static/small-diagram.svg)
+![Smaller diagram](./static/small-diagram.png)
 
 Alternatively, rather than specifying the width in the shortcode, you could use CSS:
 
