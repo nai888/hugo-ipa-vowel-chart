@@ -1,0 +1,68 @@
+{{- $list := .Get 0 | default "" -}}
+{{- $max := .Get 1 -}}
+
+{{- /* h: 0 = close, 1 = open. b: 0 = front, 1 = back. r: rounded. */ -}}
+{{- $all := dict
+  "i" (dict "h" 0.0 "b" 0.0 "r" false)  "y" (dict "h" 0.0 "b" 0.0 "r" true)
+  "ɨ" (dict "h" 0.0 "b" 0.5 "r" false)  "ʉ" (dict "h" 0.0 "b" 0.5 "r" true)
+  "ɯ" (dict "h" 0.0 "b" 1.0 "r" false)  "u" (dict "h" 0.0 "b" 1.0 "r" true)
+  "ɪ" (dict "h" 0.1667 "b" 0.25 "r" false)  "ʏ" (dict "h" 0.1667 "b" 0.25 "r" true)
+  "ʊ" (dict "h" 0.1667 "b" 0.75 "r" true)
+  "e" (dict "h" 0.3333 "b" 0.0 "r" false)  "ø" (dict "h" 0.3333 "b" 0.0 "r" true)
+  "ɘ" (dict "h" 0.3333 "b" 0.5 "r" false)  "ɵ" (dict "h" 0.3333 "b" 0.5 "r" true)
+  "ɤ" (dict "h" 0.3333 "b" 1.0 "r" false)  "o" (dict "h" 0.3333 "b" 1.0 "r" true)
+  "e̞" (dict "h" 0.5 "b" 0.0 "r" false)  "ø̞" (dict "h" 0.5 "b" 0.0 "r" true)
+  "ə" (dict "h" 0.5 "b" 0.5 "r" false)
+  "ɤ̞" (dict "h" 0.5 "b" 1.0 "r" false)  "o̞" (dict "h" 0.5 "b" 1.0 "r" true)
+  "ɛ" (dict "h" 0.6667 "b" 0.0 "r" false)  "œ" (dict "h" 0.6667 "b" 0.0 "r" true)
+  "ɜ" (dict "h" 0.6667 "b" 0.5 "r" false)  "ɞ" (dict "h" 0.6667 "b" 0.5 "r" true)
+  "ʌ" (dict "h" 0.6667 "b" 1.0 "r" false)  "ɔ" (dict "h" 0.6667 "b" 1.0 "r" true)
+  "æ" (dict "h" 0.8333 "b" 0.0 "r" false)  "ɐ" (dict "h" 0.8333 "b" 0.5 "r" false)
+  "a" (dict "h" 1.0 "b" 0.0 "r" false)  "ɶ" (dict "h" 1.0 "b" 0.0 "r" true)
+  "ä" (dict "h" 1.0 "b" 0.5 "r" false)  "ä" (dict "h" 1.0 "b" 0.5 "r" false)
+  "ɑ" (dict "h" 1.0 "b" 1.0 "r" false)  "ɒ" (dict "h" 1.0 "b" 1.0 "r" true)
+-}}
+
+<svg class="vowel-chart" viewBox="0 0 600 380" role="img" aria-label="IPA vowel chart showing {{ $list }}"
+     style="display:block; width:100%; max-width:{{ $max | safeCSS }}; height:auto; margin:0 auto; color:inherit;">
+  <g stroke="currentColor" stroke-width="1" opacity="0.45" fill="none">
+    <path d="M120 50 H540 V350 H330 Z"/>
+    <path d="M190 150 H540 M260 250 H540 M330 50 L435 350"/>
+  </g>
+  <g fill="currentColor" font-size="18">
+    <g text-anchor="middle">
+      <text x="120" y="22">Front</text>
+      <text x="330" y="22">Central</text>
+      <text x="540" y="22">Back</text>
+    </g>
+    <text x="0" y="55">Close</text>
+    <text x="0" y="155">Close-mid</text>
+    <text x="0" y="255">Open-mid</text>
+    <text x="0" y="355">Open</text>
+  </g>
+  <g font-size="28">
+  {{- range $v := split $list " " -}}
+    {{- if $v -}}
+      {{- $p := index $all $v -}}
+      {{- if not $p -}}
+        {{- errorf "vowel-chart: unknown vowel %q in %s" $v $.Position -}}
+      {{- else -}}
+        {{- /* The front edge slants from x=120 (close) to x=330 (open) */ -}}
+        {{- $front := add 120.0 (mul 210.0 $p.h) -}}
+        {{- $x := add $front (mul $p.b (sub 540.0 $front)) -}}
+        {{- $y := add 50.0 (mul 300.0 $p.h) -}}
+        {{- /* Unrounded sits left of the point, rounded sits right */ -}}
+        {{- $dx := -9.0 -}}
+        {{- $anchor := "end" -}}
+        {{- if $p.r -}}
+          {{- $dx = 9.0 -}}
+          {{- $anchor = "start" -}}
+        {{- end }}
+    <circle cx="{{ $x }}" cy="{{ $y }}" r="3.5" fill="currentColor"/>
+    <text x="{{ add $x $dx }}" y="{{ add $y 7.0 }}" text-anchor="{{ $anchor }}" fill="currentColor"
+          style="stroke:var(--body-background, white); stroke-width:6px; stroke-linejoin:round; paint-order:stroke;">{{ $v }}</text>
+      {{- end -}}
+    {{- end -}}
+  {{- end }}
+  </g>
+</svg>
